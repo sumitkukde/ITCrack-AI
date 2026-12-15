@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile, active day streak tracking, and synced interview preparation progress stored per Google user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the authenticated Google user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User display name shown in the profile banner and greeting."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional Google account email for account recognition."
+        },
+        "photoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional Google profile photo URL."
+        },
+        "selectedDomain": {
+          "type": "string",
+          "enum": [
+            "FRONTEND",
+            "BACKEND",
+            "FULLSTACK",
+            "SALESFORCE",
+            "CORE_SWE",
+            "CLOUD_DEVOPS",
+            "NETWORKING_CYBER",
+            "DATA_AIML",
+            "TESTING_QA"
+          ],
+          "description": "Active IT target domain track."
+        },
+        "timeline": {
+          "type": "string",
+          "enum": [
+            "SPRINT_5",
+            "PLAN_15",
+            "MASTERY_30"
+          ],
+          "description": "Selected study roadmap duration."
+        },
+        "companyTrack": {
+          "type": "string",
+          "enum": [
+            "SERVICE_MASS",
+            "CONSULTING_BIG4",
+            "PRODUCT_STARTUP"
+          ],
+          "description": "Target company hiring tier."
+        },
+        "completedTaskIds": {
+          "type": "array",
+          "description": "Bounded list of completed roadmap task IDs (max 100)."
+        },
+        "masteredCardIds": {
+          "type": "array",
+          "description": "Bounded list of mastered technical flashcard IDs (max 150)."
+        },
+        "practicedPeerPromptIds": {
+          "type": "array",
+          "description": "Bounded list of practiced peer prompt IDs (max 100)."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive active learning days (Day 1, Day 2, Day 3, etc.)."
+        },
+        "lastStreakEpochDay": {
+          "type": "integer",
+          "description": "UTC epoch day number of the user's latest recorded check-in."
+        },
+        "totalActiveDays": {
+          "type": "integer",
+          "description": "Cumulative count of distinct days the user has trained."
+        },
+        "aptitudeSolved": {
+          "type": "integer",
+          "description": "Total aptitude questions attempted."
+        },
+        "aptitudeCorrect": {
+          "type": "integer",
+          "description": "Total aptitude questions answered correctly."
+        },
+        "techSolved": {
+          "type": "integer",
+          "description": "Total technical scenario quiz questions attempted."
+        },
+        "techCorrect": {
+          "type": "integer",
+          "description": "Total technical scenario quiz questions answered correctly."
+        },
+        "savedResume": {
+          "type": "string",
+          "description": "User's saved resume text for Round 5 AI Mock Interviews."
+        },
+        "age": {
+          "type": "integer",
+          "description": "Student age (15-85)."
+        },
+        "course": {
+          "type": "string",
+          "description": "Student degree or academic course (e.g., B.Tech CSE, MCA)."
+        },
+        "collegeName": {
+          "type": "string",
+          "description": "Student college or university name."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Private student contact phone number isolated strictly to account owner."
+        },
+        "location": {
+          "type": "string",
+          "description": "Student city or campus location."
+        },
+        "graduationYear": {
+          "type": "string",
+          "description": "Student expected graduation year or semester."
+        },
+        "careerGoal": {
+          "type": "string",
+          "description": "Student target role or career objective."
+        },
+        "skillsSummary": {
+          "type": "string",
+          "description": "Comma-separated summary of student technical skills."
+        },
+        "privacyAccepted": {
+          "type": "boolean",
+          "description": "Whether student acknowledged the privacy and security policy."
+        },
+        "profileCompleted": {
+          "type": "boolean",
+          "description": "Whether the student completed their profile details."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last profile update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "selectedDomain",
+        "timeline",
+        "companyTrack",
+        "completedTaskIds",
+        "masteredCardIds",
+        "practicedPeerPromptIds",
+        "streakDays",
+        "lastStreakEpochDay",
+        "totalActiveDays",
+        "aptitudeSolved",
+        "aptitudeCorrect",
+        "techSolved",
+        "techCorrect",
+        "savedResume",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ReadinessScorecard": {
+      "title": "ReadinessScorecard",
+      "description": "Persisted Round 5 AI Mock Interview readiness scorecard for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "overallScore": {
+          "type": "integer",
+          "description": "Overall readiness percentage (0-100)."
+        },
+        "technicalDepth": {
+          "type": "integer",
+          "description": "Technical depth score (0-100)."
+        },
+        "communicationScore": {
+          "type": "integer",
+          "description": "Communication clarity score (0-100)."
+        },
+        "problemSolvingScore": {
+          "type": "integer",
+          "description": "Problem solving score (0-100)."
+        },
+        "verdict": {
+          "type": "string",
+          "description": "Panel readiness summary verdict."
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Observed candidate strengths (max 10)."
+        },
+        "improvements": {
+          "type": "array",
+          "description": "Targeted improvement suggestions (max 10)."
+        },
+        "nextAction": {
+          "type": "string",
+          "description": "Recommended next study step."
+        },
+        "domainLabel": {
+          "type": "string",
+          "description": "Short domain track label."
+        },
+        "personaLabel": {
+          "type": "string",
+          "description": "Interviewer persona label."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when scorecard was generated."
+        }
+      },
+      "required": [
+        "userId",
+        "overallScore",
+        "technicalDepth",
+        "communicationScore",
+        "problemSolvingScore",
+        "verdict",
+        "strengths",
+        "improvements",
+        "nextAction",
+        "domainLabel",
+        "personaLabel",
+        "createdAt"
+      ]
+    },
+    "PeerSession": {
+      "title": "PeerSession",
+      "description": "Scheduled peer mock interview session persisted per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "partnerName": {
+          "type": "string",
+          "description": "Name or handle of the peer partner."
+        },
+        "domainTitle": {
+          "type": "string",
+          "description": "Short title of the practiced tech domain."
+        },
+        "formatLabel": {
+          "type": "string",
+          "description": "Peer session format label."
+        },
+        "slotLabel": {
+          "type": "string",
+          "description": "Coordinated schedule slot."
+        },
+        "roleLabel": {
+          "type": "string",
+          "description": "Candidate, Interviewer, or Swap role label."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the scheduled peer session is completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session was scheduled."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when session completion status changed."
+        }
+      },
+      "required": [
+        "userId",
+        "partnerName",
+        "domainTitle",
+        "formatLabel",
+        "slotLabel",
+        "roleLabel",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile and synchronized study progress document scoped to the authenticated user."
+    },
+    "/users/{userId}/scorecards/{scorecardId}": {
+      "schema": {
+        "$ref": "#/entities/ReadinessScorecard"
+      },
+      "description": "Mock interview readiness scorecards generated by the user."
+    },
+    "/users/{userId}/peerSessions/{sessionId}": {
+      "schema": {
+        "$ref": "#/entities/PeerSession"
+      },
+      "description": "Peer mock interview sessions scheduled by the user."
+    }
+  }
+}

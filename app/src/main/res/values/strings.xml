@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">ITCrack AI</string>
+    <string name="nav_roadmap">Roadmap</string>
+    <string name="nav_verbal">Verbal</string>
+    <string name="nav_aptitude">Aptitude</string>
+    <string name="nav_tech_code">Tech &amp; Code</string>
+    <string name="nav_mock">Mock AI</string>
+    <string name="cd_ai_settings">AI Engine Settings</string>
+    <string name="cd_domain_selector">Select Target Tech Domain</string>
+    <string name="cd_hero_banner">Career roadmap visual banner</string>
+    <string name="cd_mock_panel">Mock interview studio illustration</string>
+    <string name="cd_beginner_tutor">Open Explain Like I am a Beginner AI Tutor</string>
+    <string name="cd_theme_toggle">Toggle dark and light theme</string>
+    <string name="cd_account_badge">Open signed-in account profile</string>
+    <string name="streak_notif_channel_name">Daily Study Streaks</string>
+    <string name="streak_notif_channel_desc">Reminders and milestone celebrations for your daily IT interview prep streak.</string>
+    <string name="cd_welcome_illustration">Editorial illustration of students and developers learning together</string>
+    <string name="cd_open_menu">Open navigation drawer</string>
+</resources>

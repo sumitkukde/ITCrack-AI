@@ -1,0 +1,235 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidStringList(listVal, maxLen) {
+      return listVal is list &&
+             listVal.size() <= maxLen &&
+             (listVal.size() == 0 || listVal[0] is string);
+    }
+
+    function isValidDomain(domainVal) {
+      return domainVal in [
+        'FRONTEND',
+        'BACKEND',
+        'FULLSTACK',
+        'SALESFORCE',
+        'CORE_SWE',
+        'CLOUD_DEVOPS',
+        'NETWORKING_CYBER',
+        'DATA_AIML',
+        'TESTING_QA'
+      ];
+    }
+
+    function isValidTimeline(timelineVal) {
+      return timelineVal in ['SPRINT_5', 'PLAN_15', 'MASTERY_30'];
+    }
+
+    function isValidCompanyTrack(trackVal) {
+      return trackVal in ['SERVICE_MASS', 'CONSULTING_BIG4', 'PRODUCT_STARTUP'];
+    }
+
+    function isValidScore(val) {
+      return val is int && val >= 0 && val <= 100;
+    }
+
+    function isValidUserProfile(data, userId) {
+      return data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+             (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+             (!('photoUrl' in data) || (data.photoUrl is string && data.photoUrl.size() <= 500)) &&
+             isValidDomain(data.selectedDomain) &&
+             isValidTimeline(data.timeline) &&
+             isValidCompanyTrack(data.companyTrack) &&
+             isValidStringList(data.completedTaskIds, 100) &&
+             isValidStringList(data.masteredCardIds, 150) &&
+             isValidStringList(data.practicedPeerPromptIds, 100) &&
+             data.streakDays is int && data.streakDays >= 1 && data.streakDays <= 3650 &&
+             data.lastStreakEpochDay is int && data.lastStreakEpochDay >= 0 &&
+             data.totalActiveDays is int && data.totalActiveDays >= 1 && data.totalActiveDays <= 3650 &&
+             data.aptitudeSolved is int && data.aptitudeSolved >= 0 && data.aptitudeSolved <= 100000 &&
+             data.aptitudeCorrect is int && data.aptitudeCorrect >= 0 && data.aptitudeCorrect <= 100000 &&
+             data.techSolved is int && data.techSolved >= 0 && data.techSolved <= 100000 &&
+             data.techCorrect is int && data.techCorrect >= 0 && data.techCorrect <= 100000 &&
+             data.savedResume is string && data.savedResume.size() <= 6000 &&
+             (!('age' in data) || (data.age is int && data.age >= 15 && data.age <= 85)) &&
+             (!('course' in data) || (data.course is string && data.course.size() <= 120)) &&
+             (!('collegeName' in data) || (data.collegeName is string && data.collegeName.size() <= 160)) &&
+             (!('phoneNumber' in data) || (data.phoneNumber is string && data.phoneNumber.size() <= 24)) &&
+             (!('location' in data) || (data.location is string && data.location.size() <= 120)) &&
+             (!('graduationYear' in data) || (data.graduationYear is string && data.graduationYear.size() <= 24)) &&
+             (!('careerGoal' in data) || (data.careerGoal is string && data.careerGoal.size() <= 200)) &&
+             (!('skillsSummary' in data) || (data.skillsSummary is string && data.skillsSummary.size() <= 240)) &&
+             (!('privacyAccepted' in data) || data.privacyAccepted is bool) &&
+             (!('profileCompleted' in data) || data.profileCompleted is bool) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidScorecard(data, userId) {
+      return data.userId == userId &&
+             data.userId == request.auth.uid &&
+             isScoreValidAll(data) &&
+             data.verdict is string && data.verdict.size() <= 1000 &&
+             isValidStringList(data.strengths, 10) &&
+             isValidStringList(data.improvements, 10) &&
+             data.nextAction is string && data.nextAction.size() <= 500 &&
+             data.domainLabel is string && data.domainLabel.size() <= 80 &&
+             data.personaLabel is string && data.personaLabel.size() <= 80 &&
+             data.createdAt is timestamp && data.createdAt <= request.time;
+    }
+
+    function isScoreValidAll(data) {
+      return isValidScore(data.overallScore) &&
+             isValidScore(data.technicalDepth) &&
+             isValidScore(data.communicationScore) &&
+             isValidScore(data.problemSolvingScore);
+    }
+
+    function isValidPeerSession(data, userId) {
+      return data.userId == userId &&
+             data.userId == request.auth.uid &&
+             data.partnerName is string && data.partnerName.size() >= 1 && data.partnerName.size() <= 100 &&
+             data.domainTitle is string && data.domainTitle.size() >= 1 && data.domainTitle.size() <= 80 &&
+             data.formatLabel is string && data.formatLabel.size() >= 1 && data.formatLabel.size() <= 60 &&
+             data.slotLabel is string && data.slotLabel.size() >= 1 && data.slotLabel.size() <= 60 &&
+             data.roleLabel is string && data.roleLabel.size() >= 1 && data.roleLabel.size() <= 60 &&
+             data.completed is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'selectedDomain', 'timeline', 'companyTrack',
+                         'completedTaskIds', 'masteredCardIds', 'practicedPeerPromptIds',
+                         'streakDays', 'lastStreakEpochDay', 'totalActiveDays',
+                         'aptitudeSolved', 'aptitudeCorrect', 'techSolved', 'techCorrect',
+                         'savedResume', 'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'email', 'photoUrl',
+                         'selectedDomain', 'timeline', 'companyTrack',
+                         'completedTaskIds', 'masteredCardIds', 'practicedPeerPromptIds',
+                         'streakDays', 'lastStreakEpochDay', 'totalActiveDays',
+                         'aptitudeSolved', 'aptitudeCorrect', 'techSolved', 'techCorrect',
+                         'savedResume', 'age', 'course', 'collegeName', 'phoneNumber',
+                         'location', 'graduationYear', 'careerGoal', 'skillsSummary',
+                         'privacyAccepted', 'profileCompleted',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isValidId(userId) &&
+                       isOwner(userId) &&
+                       isValidUserProfile(incoming(), userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       (
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'email', 'photoUrl',
+                           'streakDays', 'lastStreakEpochDay', 'totalActiveDays', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'age', 'course', 'collegeName', 'phoneNumber',
+                           'location', 'graduationYear', 'careerGoal', 'skillsSummary',
+                           'privacyAccepted', 'profileCompleted', 'updatedAt'
+                         ]) ||
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'selectedDomain', 'timeline', 'companyTrack',
+                           'completedTaskIds', 'masteredCardIds', 'practicedPeerPromptIds',
+                           'streakDays', 'lastStreakEpochDay', 'totalActiveDays',
+                           'aptitudeSolved', 'aptitudeCorrect', 'techSolved', 'techCorrect',
+                           'savedResume', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      match /scorecards/{scorecardId} {
+        allow get: if isValidId(userId) && isValidId(scorecardId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+                         isValidId(scorecardId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'overallScore', 'technicalDepth', 'communicationScore',
+                           'problemSolvingScore', 'verdict', 'strengths', 'improvements',
+                           'nextAction', 'domainLabel', 'personaLabel', 'createdAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'overallScore', 'technicalDepth', 'communicationScore',
+                           'problemSolvingScore', 'verdict', 'strengths', 'improvements',
+                           'nextAction', 'domainLabel', 'personaLabel', 'createdAt'
+                         ]) &&
+                         isValidScorecard(incoming(), userId);
+
+        allow update: if false;
+
+        allow delete: if isValidId(userId) && isValidId(scorecardId) && isOwner(userId);
+      }
+
+      match /peerSessions/{sessionId} {
+        allow get: if isValidId(userId) && isValidId(sessionId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId);
+
+        allow create: if isValidId(userId) &&
+                         isValidId(sessionId) &&
+                         isOwner(userId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'partnerName', 'domainTitle', 'formatLabel',
+                           'slotLabel', 'roleLabel', 'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'partnerName', 'domainTitle', 'formatLabel',
+                           'slotLabel', 'roleLabel', 'completed', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidPeerSession(incoming(), userId);
+
+        allow update: if isValidId(userId) &&
+                         isValidId(sessionId) &&
+                         isOwner(userId) &&
+                         isValidPeerSession(incoming(), userId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().createdAt == existing().createdAt &&
+                         incoming().diff(existing()).affectedKeys().hasOnly(['completed', 'updatedAt']);
+
+        allow delete: if isValidId(userId) && isValidId(sessionId) && isOwner(userId);
+      }
+    }
+  }
+}

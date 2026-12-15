@@ -1,0 +1,84 @@
+.drawer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 0.85rem;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: #475569;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+
+.dark .drawer-item {
+  color: #cbd5e1;
+}
+
+.drawer-item:hover {
+  background: rgba(34, 211, 238, 0.1);
+  color: #0891b2;
+}
+
+.dark .drawer-item:hover {
+  color: #22d3ee;
+}
+
+.drawer-item.active {
+  background: rgba(34, 211, 238, 0.18);
+  color: #0891b2;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+.dark .drawer-item.active {
+  color: #22d3ee;
+}
+
+.drawer-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: 9999px;
+  background: rgba(148, 163, 184, 0.16);
+  color: inherit;
+}
+
+.glass-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  padding: 1.25rem;
+  background: #ffffff;
+}
+
+.dark .glass-card {
+  background: #0f172a;
+  border-color: #1e293b;
+}
+
+.pill-btn {
+  padding: 0.4rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  transition: all 0.15s ease;
+}
+
+.pill-btn.active {
+  background: #06b6d4;
+  color: #070c18;
+  border-color: #22d3ee;
+}
+
+.flashcard-inner {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.flashcard-inner:hover {
+  transform: translateY(-2px);
+}
+
+.sidebar-collapsed {
+  display: none !important;
+}

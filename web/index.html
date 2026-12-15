@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ITCrack AI — Laptop Career &amp; Interview Command Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            obsidian: '#070C18',
+            slateCard: '#0F172A',
+            slateSurface: '#17223B',
+            editorialCanvas: '#FAF9F7',
+            editorialOrange: '#F37021',
+            editorialPurple: '#63208F',
+            editorialGold: '#F5C518'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-obsidian dark:text-slate-100 font-sans antialiased min-h-screen transition-colors">
+
+  <!-- Editorial Auth / Registration Screen (shown when logged out) -->
+  <div id="authGate" class="hidden min-h-screen bg-editorialCanvas text-[#141519] flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-5xl rounded-3xl bg-white border border-stone-200/90 shadow-xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Editorial Artwork Panel -->
+      <div class="lg:col-span-6 bg-[#FAF9F7] p-8 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-stone-200">
+        <div>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold tracking-wide">
+            STUDENT CAREER LAUNCHPAD
+          </span>
+          <h1 class="mt-4 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[#141519]">
+            Welcome to ITCrack AI
+          </h1>
+          <p class="mt-2.5 text-sm sm:text-base text-[#3F444E] leading-relaxed">
+            Master Frontend, Backend, Salesforce, Cloud, DevOps, Cybersecurity, Software Dev, Data &amp; QA interviews in one unified workspace.
+          </p>
+        </div>
+
+        <!-- Crisp Custom Editorial Developer Community Illustration -->
+        <div class="my-6 flex items-center justify-center">
+          <svg viewBox="0 0 420 300" class="w-full max-w-sm h-auto" role="img" aria-label="Students and developers collaborating together">
+            <!-- Ground Baseline -->
+            <line x1="28" y1="262" x2="386" y2="262" stroke="#141519" stroke-width="2" stroke-linecap="round"/>
+            <polygon points="384,257 396,262 384,267" fill="#141519"/>
+            <!-- Orange Triangle Accent -->
+            <polygon points="274,262 324,262 324,218" fill="#F37021"/>
+            <!-- Yellow Semicircle Platform -->
+            <path d="M 205 110 A 56 56 0 0 0 317 110 Z" fill="#F5C518"/>
+            <line x1="168" y1="110" x2="368" y2="110" stroke="#141519" stroke-width="2"/>
+            <!-- Purple Sphere -->
+            <circle cx="318" cy="108" r="17" fill="#63208F"/>
+            <!-- Orange Dot Grid -->
+            <g fill="#F37021">
+              <circle cx="206" cy="128" r="2.2"/><circle cx="218" cy="128" r="2.2"/><circle cx="230" cy="128" r="2.2"/><circle cx="242" cy="128" r="2.2"/>
+              <circle cx="206" cy="140" r="2.2"/><circle cx="218" cy="140" r="2.2"/><circle cx="230" cy="140" r="2.2"/><circle cx="242" cy="140" r="2.2"/>
+              <circle cx="206" cy="152" r="2.2"/><circle cx="218" cy="152" r="2.2"/><circle cx="230" cy="152" r="2.2"/><circle cx="242" cy="152" r="2.2"/>
+              <circle cx="206" cy="164" r="2.2"/><circle cx="218" cy="164" r="2.2"/><circle cx="230" cy="164" r="2.2"/><circle cx="242" cy="164" r="2.2"/>
+            </g>
+            <!-- Purple Conveyor Drip & Belt -->
+            <path d="M 52 190 L 178 190 L 160 222 L 136 200 L 116 232 L 96 198 L 62 206 Z" fill="#63208F"/>
+            <rect x="44" y="180" width="144" height="12" rx="6" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <circle cx="54" cy="186" r="4" fill="#141519"/>
+            <circle cx="178" cy="186" r="4" fill="#141519"/>
+            <!-- Connecting Squiggle Cord -->
+            <path d="M 118 192 C 88 228, 175 212, 134 246 C 110 264, 178 262, 224 262" fill="none" stroke="#141519" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Top Student with Laptop -->
+            <circle cx="261" cy="48" r="12" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <circle cx="261" cy="34" r="6" fill="#141519"/>
+            <path d="M 244 84 C 244 66, 278 66, 278 84" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <polygon points="236,78 286,78 280,108 242,108" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <!-- Middle Student on Briefcase -->
+            <rect x="92" y="138" width="42" height="28" rx="4" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <circle cx="144" cy="78" r="11" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <path d="M 134 74 C 138 64, 154 66, 155 75" fill="#141519"/>
+            <path d="M 124 128 C 122 96, 156 96, 156 128 L 178 168 L 154 176 L 136 142 Z" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <rect x="166" y="96" width="12" height="20" rx="2" fill="#141519"/>
+            <!-- Bottom Student with Laptop -->
+            <circle cx="242" cy="196" r="11" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+            <path d="M 228 205 C 228 182, 256 182, 256 205" fill="#141519"/>
+            <path d="M 226 244 C 226 216, 258 216, 258 244 L 222 260 L 188 246 L 176 258" fill="none" stroke="#141519" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="222,226 266,226 260,248 228,248" fill="#FFFFFF" stroke="#141519" stroke-width="2"/>
+          </svg>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-[#3F444E]">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span>Secured Student Workspace • Zero Password Exposure • Laptop Optimized</span>
+        </div>
+      </div>
+
+      <!-- Right Registration & Sign-In Card -->
+      <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-center space-y-6 bg-white">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-[#141519]" id="authFormTitle">Create Student Account</h2>
+          <p class="mt-1 text-sm text-[#3F444E]" id="authFormSub">
+            Register to save your career roadmap, daily Duolingo-style study streak, and profile.
+          </p>
+        </div>
+
+        <form id="authForm" class="space-y-4">
+          <div id="authNameWrap">
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3F444E] mb-1">Full Name</label>
+            <input id="authName" type="text" placeholder="e.g., Aarav Sharma" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-[#FAF9F7] text-sm focus:outline-none focus:ring-2 focus:ring-editorialOrange" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3F444E] mb-1">Student Email</label>
+            <input id="authEmail" type="email" required placeholder="student@college.edu" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-[#FAF9F7] text-sm focus:outline-none focus:ring-2 focus:ring-editorialOrange" />
+          </div>
+
+          <div id="authQuickCourseWrap">
+            <label class="block text-xs font-bold uppercase tracking-wide text-[#3F444E] mb-1">Target Career Track</label>
+            <select id="authCourseSelect" class="w-full px-4 py-3 rounded-xl border border-stone-300 bg-[#FAF9F7] text-sm focus:outline-none focus:ring-2 focus:ring-editorialOrange"></select>
+          </div>
+
+          <div id="authPrivacyRow" class="flex items-start gap-2.5 pt-1">
+            <input id="authPrivacyCheck" type="checkbox" checked class="mt-1 accent-[#F37021]" />
+            <label for="authPrivacyCheck" class="text-xs text-[#3F444E] leading-relaxed">
+              I agree to ITCrack AI's <button type="button" id="btnAuthPrivacyLink" class="font-bold text-[#F37021] underline">Student Privacy &amp; Security Policy</button>. My profile &amp; phone details stay strictly private.
+            </label>
+          </div>
+
+          <button type="submit" id="btnAuthSubmit" class="w-full py-3.5 rounded-xl bg-editorialOrange text-white font-display font-bold tracking-wide text-sm shadow-md hover:opacity-95 transition">
+            REGISTER
+          </button>
+        </form>
+
+        <div class="pt-2 border-t border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <span id="authSwitchPrompt" class="text-[#3F444E]">Already have an account?</span>
+            <button type="button" id="btnToggleAuthMode" class="font-bold text-editorialOrange ml-1 hover:underline">Log in</button>
+          </div>
+          <button type="button" id="btnAuthSecurityBadge" class="text-left sm:text-right font-semibold text-emerald-700 hover:underline">
+            Privacy &amp; Security Policy &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Authenticated Laptop App Shell -->
+  <div id="appShell" class="hidden min-h-screen flex flex-col">
+
+    <!-- Gmail-Style Top Header Bar (3-Line Hamburger Left, ITCrack AI Center, Avatar + Streak Right) -->
+    <header class="sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slateCard/95 backdrop-blur">
+      <div class="w-full px-4 py-2.5 grid grid-cols-3 items-center">
+        <!-- Left: 3-Line Menu + Quick Desktop Controls -->
+        <div class="flex items-center gap-2">
+          <button id="btnDrawerToggle" title="Toggle Menu" aria-label="Open navigation menu" class="p-2.5 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 transition flex flex-col gap-1.5">
+            <span class="block w-5 h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+            <span class="block w-5 h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+            <span class="block w-5 h-0.5 bg-slate-800 dark:bg-slate-100 rounded"></span>
+          </button>
+          <span id="headerCourseBadge" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-cyan-500/15 text-cyan-700 dark:text-cyan-300 border border-cyan-500/30 cursor-pointer"></span>
+        </div>
+
+        <!-- Center: Bold ITCrack AI Brand -->
+        <div class="flex flex-col items-center justify-center text-center">
+          <div class="flex items-center gap-2">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-slate-950 font-display font-bold text-xs shadow">
+              &lt;/&gt;
+            </div>
+            <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight">ITCrack AI</span>
+          </div>
+        </div>
+
+        <!-- Right: Account Profile Pill + Streak + Export PDF -->
+        <div class="flex items-center justify-end gap-2">
+          <button id="btnHeaderPdf" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition">
+            Export PDF
+          </button>
+          <button id="btnHeaderTheme" title="Toggle Light/Dark Theme" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+            Theme
+          </button>
+          <button id="btnHeaderProfile" class="inline-flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-slate-100 dark:bg-slateSurface border border-slate-200 dark:border-slate-700 hover:border-cyan-400 transition">
+            <span id="headerAvatarCircle" class="w-7 h-7 rounded-full bg-cyan-500 text-slate-950 font-bold text-xs flex items-center justify-center">U</span>
+            <span id="headerStreakLabel" class="text-xs font-bold text-amber-500">D1</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Laptop Body: Left Gmail-Style Sidebar + Main Content + Right AI Tutor -->
+    <div class="flex-1 flex relative">
+      <!-- Backdrop for mobile drawer -->
+      <div id="drawerBackdrop" class="fixed inset-0 z-40 bg-slate-950/60 hidden lg:hidden"></div>
+
+      <!-- Gmail-Style Left Navigation Sidebar -->
+      <aside id="leftSidebar" class="fixed lg:sticky top-14 left-0 z-50 lg:z-20 w-72 h-[calc(100vh-3.5rem)] overflow-y-auto bg-white dark:bg-slateCard border-r border-slate-200 dark:border-slate-800 p-3 space-y-4 transition-all duration-200 -translate-x-full lg:translate-x-0">
+        <!-- Student Mini Card inside Drawer -->
+        <button id="btnDrawerProfileCard" class="w-full text-left p-3 rounded-2xl bg-slate-100 dark:bg-slateSurface hover:ring-2 hover:ring-cyan-400/50 transition flex items-center gap-3">
+          <div id="drawerAvatar" class="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-indigo-500 text-slate-950 font-bold flex items-center justify-center shrink-0">U</div>
+          <div class="min-w-0 flex-1">
+            <div id="drawerUserName" class="font-display font-bold text-sm truncate">Student</div>
+            <div id="drawerUserSub" class="text-xs text-slate-500 dark:text-slate-400 truncate">View / Edit Profile</div>
+          </div>
+        </button>
+
+        <div>
+          <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Dashboard &amp; Profile</div>
+          <div class="space-y-1">
+            <button data-nav="dashboard" class="drawer-item w-full">
+              <span>Career Dashboard</span>
+              <span id="badgeDashTasks" class="drawer-badge">0/6</span>
+            </button>
+            <button data-nav="profile" class="drawer-item w-full">
+              <span>Student Profile (View / Edit)</span>
+              <span id="badgeProfileStatus" class="drawer-badge">Setup</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Interview Prep Rounds</div>
+          <div class="space-y-1">
+            <button data-nav="round1" class="drawer-item w-full">
+              <span>R1: Communication Skill</span>
+              <span class="drawer-badge">Pitch</span>
+            </button>
+            <button data-nav="round2" class="drawer-item w-full">
+              <span>R2: Quantitative Aptitude</span>
+              <span id="badgeAptScore" class="drawer-badge">0/0</span>
+            </button>
+            <button data-nav="round3" class="drawer-item w-full">
+              <span>R3: Tech Academy</span>
+              <span class="drawer-badge">Cards</span>
+            </button>
+            <button data-nav="round4" class="drawer-item w-full">
+              <span>R4: Coding &amp; SQL Sandbox</span>
+              <span class="drawer-badge">Big-O</span>
+            </button>
+            <button data-nav="round5" class="drawer-item w-full">
+              <span>R5: AI Mock Interview</span>
+              <span id="badgeScorecards" class="drawer-badge">0</span>
+            </button>
+            <button data-nav="peer" class="drawer-item w-full">
+              <span>Peer Calendar &amp; Contacts</span>
+              <span id="badgePeerCount" class="drawer-badge">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Choose Your Course Track</div>
+          <div id="drawerCourseList" class="space-y-1"></div>
+        </div>
+
+        <div class="pt-2 border-t border-slate-200 dark:border-slate-800 space-y-1">
+          <div class="px-3 pb-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">Tools, Settings &amp; Help</div>
+          <button id="btnDrawerStreak" class="drawer-item w-full"><span>Daily Streak &amp; Notify</span><span id="badgeDrawerStreak" class="drawer-badge">D1</span></button>
+          <button id="btnDrawerPdf" class="drawer-item w-full"><span>Download Readiness PDF</span></button>
+          <button id="btnDrawerByok" class="drawer-item w-full"><span>AI Engine Settings (BYOK)</span></button>
+          <button id="btnDrawerPrivacy" class="drawer-item w-full"><span>Help, Privacy &amp; Security</span></button>
+        </div>
+      </aside>
+
+      <!-- Center Main Workspace + Right AI Tutor Sidebar -->
+      <div class="flex-1 min-w-0 max-w-6xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
+        <main id="appContent" class="xl:col-span-8 space-y-6"></main>
+
+        <!-- Persistent "Explain Like I'm a Beginner" AI Tutor Sidebar -->
+        <aside id="tutorSidebar" class="xl:col-span-4">
+          <div class="sticky top-20 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slateCard p-4 shadow-sm flex flex-col h-[580px]">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+              <div>
+                <h2 class="font-display font-bold text-base text-indigo-600 dark:text-indigo-300">Explain Like I'm a Beginner</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400" id="tutorModeLabel">Built-in Fallback Ready</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-mono bg-indigo-500/15 text-indigo-500 dark:text-indigo-300">AI Tutor</span>
+            </div>
+
+            <div class="flex flex-wrap gap-1.5 py-2.5" id="tutorQuickChips"></div>
+
+            <div id="tutorMessages" class="flex-1 overflow-y-auto space-y-3 pr-1 text-sm">
+              <div class="p-3 rounded-xl bg-slate-100 dark:bg-slateSurface text-slate-700 dark:text-slate-200">
+                Ask any technical doubt across Frontend, Backend, Salesforce, Cloud, DevOps, Cybersecurity, Software Dev, Data, or QA!
+              </div>
+            </div>
+
+            <form id="tutorForm" class="pt-3 mt-2 border-t border-slate-200 dark:border-slate-800 flex gap-2">
+              <input id="tutorInput" type="text" placeholder="Ask any IT doubt..." class="flex-1 px-3 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slateSurface border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-indigo-600 text-white hover:bg-indigo-500 transition">Ask</button>
+            </form>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duolingo-Style Streak Pop-Up Modal -->
+  <div id="streakModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-white dark:bg-slateCard border-2 border-amber-400/60 p-6 shadow-2xl text-center space-y-4">
+      <div class="w-20 h-20 mx-auto rounded-full bg-amber-400/20 flex items-center justify-center text-amber-400 font-display font-extrabold text-2xl border border-amber-400/50" id="streakBadgeBig">
+        D1
+      </div>
+      <div class="inline-block px-3 py-1 rounded-full bg-amber-400/15 text-amber-500 text-xs font-bold tracking-wide" id="streakSubPill">DAY 1 STREAK</div>
+      <h3 class="font-display font-bold text-2xl" id="streakHeadline">Welcome to Day 1!</h3>
+      <p class="text-sm text-slate-500 dark:text-slate-400" id="streakEncouragement"></p>
+      <div id="streakSevenGrid" class="grid grid-cols-7 gap-1.5 pt-1"></div>
+      <div class="space-y-2 pt-2">
+        <button id="btnStreakNotify" class="w-full py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:border-amber-400 transition">
+          Send Desktop Streak Notification
+        </button>
+        <button id="btnStreakGoProfile" class="hidden w-full py-3 rounded-xl bg-amber-400 text-slate-950 font-display font-bold text-sm">
+          Complete Student Profile
+        </button>
+        <button id="btnStreakContinue" class="w-full py-3 rounded-xl bg-cyan-500 text-slate-950 font-display font-bold text-sm">
+          Continue to ITCrack AI
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Privacy & Security Policy Modal -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-3xl bg-white dark:bg-slateCard border border-emerald-500/40 p-6 shadow-2xl space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl">Student Privacy &amp; Security Policy</h3>
+        <button id="btnClosePrivacy" class="text-slate-400 hover:text-slate-200 text-2xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300">
+        <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30">
+          <div class="font-bold text-emerald-600 dark:text-emerald-400">1. Owner-Only PII Protection</div>
+          <p class="text-xs mt-1">Your Age, Course, College Name, Private Phone Number, Location, and Resume are isolated strictly to your signed-in student profile and never shared publicly.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slateSurface">
+          <div class="font-bold">2. Browser-Local Storage &amp; Zero Password Storage</div>
+          <p class="text-xs mt-1">In laptop standalone mode, your profile and BYOK API keys stay strictly inside your browser's localStorage and never leave your machine except to AI endpoints you explicitly choose.</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slateSurface">
+          <div class="font-bold">3. Zero Ad Tracking &amp; Student Control</div>
+          <p class="text-xs mt-1">No third-party ad networks or student data brokers. You can edit, export, or sign out at any time from your Student Profile Page.</p>
+        </div>
+      </div>
+      <button id="btnAckPrivacy" class="w-full py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Understood &amp; Close</button>
+    </div>
+  </div>
+
+  <!-- BYOK AI Settings Modal -->
+  <div id="byokModal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-slateCard border border-slate-200 dark:border-slate-800 p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg">AI Engine &amp; BYOK Settings</h3>
+        <button id="btnCloseByok" class="text-slate-400 hover:text-slate-200 text-xl">&times;</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Your API key stays strictly in your browser's <code>localStorage</code>. Leave blank to use Built-In Offline Mode.
+      </p>
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold">AI Provider</label>
+        <select id="aiProviderSelect" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slateSurface border border-slate-200 dark:border-slate-700">
+          <option value="fallback">Built-In Offline Mode (No Key Required)</option>
+          <option value="gemini">Google Gemini API (gemini-2.5-flash)</option>
+          <option value="openai">OpenAI API (gpt-4o-mini)</option>
+          <option value="claude">Anthropic Claude API (claude-3-5-haiku)</option>
+        </select>
+      </div>
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold">API Key</label>
+        <input id="aiKeyInput" type="password" placeholder="Paste API key (localStorage only)" class="w-full px-3 py-2 rounded-xl text-sm bg-slate-100 dark:bg-slateSurface border border-slate-200 dark:border-slate-700" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnClearByok" class="px-3 py-2 rounded-xl text-xs font-semibold border border-slate-300 dark:border-slate-700">Clear Key</button>
+        <button id="btnSaveByok" class="px-4 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-slate-950 hover:bg-cyan-400">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

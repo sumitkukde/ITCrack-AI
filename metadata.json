@@ -1,0 +1,6 @@
+{
+  "name": "ITCrack AI",
+  "description": "All-in-one IT interview preparation hub covering 7 technology domains, 5 interview rounds, aptitude arena, coding sandbox, and AI mock interviewer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
